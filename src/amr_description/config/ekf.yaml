@@ -1,0 +1,42 @@
+ekf_filter_node:
+  ros__parameters:
+    use_sim_time: true
+    frequency: 50.0
+    sensor_timeout: 0.1
+    two_d_mode: true
+    publish_tf: true
+    map_frame: map
+    odom_frame: odom
+    base_link_frame: base_footprint
+    world_frame: odom
+  
+    #x     , y     , z,     (Vị trí)
+    #roll  , pitch , yaw,   (Góc xoay) 
+    #vx    , vy    , vz,    (Vận tốc tuyến tính)
+    #vroll , vpitch, vyaw,  (Vận tốc góc)
+    #ax    , ay    , az     (Gia tốc tuyến tính)
+
+    # --- CẤU HÌNH ODOM ---
+
+    odom0: /odom/unfiltered
+    odom0_config: [false, false, false,
+                   false, false, false,
+                   true,  false, false,   
+                   false, false, false,  
+                   false, false, false]
+    odom0_queue_size: 10
+    odom0_differential: false
+    odom0_relative: false
+
+    # --- CẤU HÌNH IMU ---
+
+    imu0: /imu/data
+    imu0_config: [false, false, false,
+                  false, false, true,     
+                  false, false, false,
+                  false, false, true,     
+                  false, false, false]
+    imu0_queue_size: 10
+    imu0_differential: false
+    imu0_relative: true                   
+    imu0_remove_gravitational_acceleration: true

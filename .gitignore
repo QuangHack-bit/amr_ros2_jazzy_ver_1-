@@ -1,0 +1,13 @@
+# Bỏ qua các thư mục build tự động của ROS 2
+build/
+install/
+log/
+
+# Bỏ qua file rác của hệ thống Ubuntu / Linux
+.directory
+*~
+.DS_Store
+
+# Bỏ qua thư mục cấu hình ẩn của VS Code / IDE
+.vscode/
+.idea/

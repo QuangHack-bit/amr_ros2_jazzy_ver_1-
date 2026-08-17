@@ -1,0 +1,200 @@
+#VRML_SIM R2025a utf8
+# license: Apache License 2.0
+# license url: http://www.apache.org/licenses/LICENSE-2.0
+# This is a proto file for Webots for the my_amr
+# Extracted from: /home/quang/amr_ws/src/amr_description/urdf/amr_compiled.urdf
+
+PROTO my_amr [
+  field  SFVec3f     translation     0 0 0
+  field  SFRotation  rotation        0 0 1 0
+  field  SFString    name            "my_amr"  # Is `Robot.name`.
+  field  SFString    controller      "void"    # Is `Robot.controller`.
+  field  MFString    controllerArgs  []        # Is `Robot.controllerArgs`.
+  field  SFString    customData      ""        # Is `Robot.customData`.
+  field  SFBool      supervisor      FALSE     # Is `Robot.supervisor`.
+  field  SFBool      synchronization TRUE      # Is `Robot.synchronization`.
+  field  SFBool      selfCollision   FALSE     # Is `Robot.selfCollision`.
+]
+{
+  Robot {
+    translation IS translation
+    rotation IS rotation
+    controller IS controller
+    controllerArgs IS controllerArgs
+    customData IS customData
+    supervisor IS supervisor
+    synchronization IS synchronization
+    selfCollision IS selfCollision
+    children [
+      Solid {
+        translation 0.000000 0.000000 0.050000
+        children [
+          Shape {
+            appearance DEF blue PBRAppearance {
+              baseColor 0.500000 0.500000 0.500000
+              roughness 1.000000
+              metalness 0
+            }
+            geometry Box {
+               size 0.400000 0.300000 0.100000
+            }
+          }
+          HingeJoint {
+            jointParameters HingeJointParameters {
+              axis 0.000000 1.000000 0.000096
+              anchor 0.000000 0.170000 0.000000
+              dampingConstant 0.1
+              staticFriction 0.1
+            }
+            device [
+              RotationalMotor {
+                name "left_wheel_joint"
+                maxTorque 10000
+              }
+              PositionSensor {
+                name "left_wheel_joint_sensor"
+              }
+            ]
+            endPoint Solid {
+              translation 0.000000 0.170000 0.000000
+              rotation -1.000000 0.000000 0.000000 1.570700
+              children [
+                Shape {
+                  appearance DEF black PBRAppearance {
+                    baseColor 0.500000 0.500000 0.500000
+                    roughness 1.000000
+                    metalness 0
+                  }
+                  geometry Cylinder {
+                    radius 0.05
+                    height 0.04
+                  }
+                }
+              ]
+              name "left_wheel"
+              boundingObject Cylinder {
+                radius 0.05
+                height 0.04
+              }
+              physics Physics {
+                density -1
+                mass 0.500000
+                centerOfMass [ 0.000000 0.000000 0.000000 ]
+                inertiaMatrix [
+                  1.000000e-03 1.000000e-03 1.000000e-03
+                  0.000000e+00 0.000000e+00 0.000000e+00
+                ]
+              }
+            }
+          }
+          HingeJoint {
+            jointParameters HingeJointParameters {
+              axis 0.000000 1.000000 0.000096
+              anchor 0.000000 -0.170000 0.000000
+              dampingConstant 0.1
+              staticFriction 0.1
+            }
+            device [
+              RotationalMotor {
+                name "right_wheel_joint"
+                maxTorque 10000
+              }
+              PositionSensor {
+                name "right_wheel_joint_sensor"
+              }
+            ]
+            endPoint Solid {
+              translation 0.000000 -0.170000 0.000000
+              rotation -1.000000 0.000000 0.000000 1.570700
+              children [
+                Shape {
+                  appearance USE black
+                  geometry Cylinder {
+                    radius 0.05
+                    height 0.04
+                  }
+                }
+              ]
+              name "right_wheel"
+              boundingObject Cylinder {
+                radius 0.05
+                height 0.04
+              }
+              physics Physics {
+                density -1
+                mass 0.500000
+                centerOfMass [ 0.000000 0.000000 0.000000 ]
+                inertiaMatrix [
+                  1.000000e-03 1.000000e-03 1.000000e-03
+                  0.000000e+00 0.000000e+00 0.000000e+00
+                ]
+              }
+            }
+          }
+          Solid {
+            translation 0.150000 0.000000 -0.025000
+            children [
+              Shape {
+                appearance USE black
+                geometry Sphere {
+                  radius 0.025
+                }
+              }
+            ]
+            name "caster_wheel"
+            boundingObject Sphere {
+              radius 0.025
+            }
+            physics Physics {
+              density -1
+              mass 0.100000
+              centerOfMass [ 0.000000 0.000000 0.000000 ]
+              inertiaMatrix [
+                1.000000e-04 1.000000e-04 1.000000e-04
+                0.000000e+00 0.000000e+00 0.000000e+00
+              ]
+            }
+          }
+          Solid {
+            translation -0.150000 0.000000 -0.025000
+            children [
+              Shape {
+                appearance USE black
+                geometry Sphere {
+                  radius 0.025
+                }
+              }
+            ]
+            name "rear_caster_wheel"
+            boundingObject Sphere {
+              radius 0.025
+            }
+            physics Physics {
+              density -1
+              mass 0.100000
+              centerOfMass [ 0.000000 0.000000 0.000000 ]
+              inertiaMatrix [
+                1.000000e-04 1.000000e-04 1.000000e-04
+                0.000000e+00 0.000000e+00 0.000000e+00
+              ]
+            }
+          }
+        ]
+        name "base_link"
+        boundingObject Box {
+           size 0.400000 0.300000 0.100000
+        }
+        physics Physics {
+          density -1
+          mass 5.000000
+          centerOfMass [ 0.000000 0.000000 0.000000 ]
+          inertiaMatrix [
+            4.000000e-02 7.000000e-02 9.000000e-02
+            0.000000e+00 0.000000e+00 0.000000e+00
+          ]
+        }
+      }
+    ]
+    name IS name
+  }
+}

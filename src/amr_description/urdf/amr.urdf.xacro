@@ -1,0 +1,157 @@
+<?xml version="1.0"?>
+<robot name="amr_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Khai báo màu sắc -->
+  <material name="blue"><color rgba="0.1 0.3 0.8 1.0"/></material>
+  <material name="black"><color rgba="0.1 0.1 0.1 1.0"/></material>
+  <material name="red"><color rgba="0.85 0.1 0.1 1.0"/></material>
+  <material name="yellow"><color rgba="1.0 0.9 0.0 1.0"/></material>
+
+  <!-- BASE FOOTPRINT -->
+  <link name="base_footprint"/>
+  
+  <joint name="base_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0.05" rpy="0 0 0"/>
+  </joint>
+
+  <!-- BASE LINK -->
+  <link name="base_link">
+    <visual>
+      <geometry><box size="0.4 0.3 0.1"/></geometry>
+      <material name="blue"/>
+    </visual>
+    <collision>
+      <geometry><box size="0.4 0.3 0.1"/></geometry>
+    </collision>
+    <inertial>
+      <mass value="5.0"/>
+      <inertia ixx="0.04" ixy="0.0" ixz="0.0" iyy="0.07" iyz="0.0" izz="0.09"/>
+    </inertial>
+  </link>
+
+  <!-- ================= LÁ CỜ VIỆT NAM (BIỂU TRƯNG ĐẦU XE) ================= -->
+  <link name="flag_red_bg">
+    <visual>
+      <geometry><box size="0.002 0.12 0.08"/></geometry>
+      <material name="red"/>
+    </visual>
+  </link>
+  <joint name="flag_red_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="flag_red_bg"/>
+    <origin xyz="0.2 0 0.09" rpy="0 0 0"/>
+  </joint>
+  <gazebo reference="flag_red_bg">
+    <material>Gazebo/Red</material>
+  </gazebo>
+
+  <link name="flag_yellow_star">
+    <visual>
+      <geometry><box size="0.002 0.04 0.04"/></geometry>
+      <material name="yellow"/>
+    </visual>
+  </link>
+  <joint name="flag_yellow_joint" type="fixed">
+    <parent link="flag_red_bg"/>
+    <child link="flag_yellow_star"/>
+    <origin xyz="0.002 0 0" rpy="0 0.7854 0"/>
+  </joint>
+  <gazebo reference="flag_yellow_star">
+    <material>Gazebo/Yellow</material>
+  </gazebo>
+
+  <!-- MACRO BÁNH XE -->
+  <xacro:macro name="wheel" params="name y_offset">
+    <link name="${name}_wheel">
+      <visual>
+        <geometry><cylinder radius="0.05" length="0.04"/></geometry>
+        <material name="black"/>
+      </visual>
+      <collision>
+        <geometry><cylinder radius="0.05" length="0.04"/></geometry>
+      </collision>
+      <inertial>
+        <mass value="0.5"/>
+        <inertia ixx="0.001" ixy="0.0" ixz="0.0" iyy="0.001" iyz="0.0" izz="0.001"/>
+      </inertial>
+    </link>
+
+    <joint name="${name}_wheel_joint" type="continuous">
+      <parent link="base_link"/>
+      <child link="${name}_wheel"/>
+      <origin xyz="0 ${y_offset} 0" rpy="-1.5707 0 0"/>
+      <axis xyz="0 0 1"/>
+      <dynamics damping="0.1" friction="0.1"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:wheel name="left" y_offset="0.17"/>
+  <xacro:wheel name="right" y_offset="-0.17"/>
+
+  <!-- BÁNH MẮT TRỢI PHÍA TRƯỚC -->
+  <link name="caster_wheel">
+    <visual><geometry><sphere radius="0.025"/></geometry><material name="black"/></visual>
+    <collision><geometry><sphere radius="0.025"/></geometry></collision>
+    <inertial><mass value="0.1"/><inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/></inertial>
+  </link>
+  <joint name="caster_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="caster_wheel"/>
+    <origin xyz="0.15 0 -0.025" rpy="0 0 0"/>
+  </joint>
+  <gazebo reference="caster_wheel">
+    <mu1>0.0</mu1>
+    <mu2>0.0</mu2>
+    <kp>1000000.0</kp>
+    <kd>100.0</kd>
+    <minDepth>0.001</minDepth>
+    <maxVel>1.0</maxVel>
+    <material>Gazebo/Black</material>
+  </gazebo>
+
+  <!-- BÁNH MẮT TRỢI PHÍA SAU -->
+  <link name="rear_caster_wheel">
+    <visual><geometry><sphere radius="0.025"/></geometry><material name="black"/></visual>
+    <collision><geometry><sphere radius="0.025"/></geometry></collision>
+    <inertial><mass value="0.1"/><inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/></inertial>
+  </link>
+  <joint name="rear_caster_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="rear_caster_wheel"/>
+    <origin xyz="-0.15 0 -0.025" rpy="0 0 0"/>
+  </joint>
+  <gazebo reference="rear_caster_wheel">
+    <mu1>0.0</mu1>
+    <mu2>0.0</mu2>
+    <kp>1000000.0</kp>
+    <kd>100.0</kd>
+    <minDepth>0.001</minDepth>
+    <maxVel>1.0</maxVel>
+    <material>Gazebo/Black</material>
+  </gazebo>
+
+  <!-- CẢM BIẾN LIDAR -->
+  <link name="laser_frame">
+    <visual><geometry><cylinder radius="0.03" length="0.04"/></geometry><material name="black"/></visual>
+  </link>
+  <joint name="laser_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="laser_frame"/>
+    <!-- ĐÃ SỬA: Nâng trục Z từ 0.07 lên 0.15 để vượt qua đỉnh lá cờ -->
+    <origin xyz="0 0 0.15" rpy="0 0 3.14159"/>
+  </joint>
+
+  <!-- CẢM BIẾN IMU -->
+  <link name="imu_link"/>
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="imu_link"/>
+    <origin xyz="0 0 0.0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Nạp file cấu hình Gazebo -->
+  <xacro:include filename="gazebo_plugins.xacro"/>
+
+</robot>
